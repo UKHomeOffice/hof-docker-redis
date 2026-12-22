@@ -13,3 +13,4 @@ kube
 hof-services-config
 .droneignore
 .github
+bin
