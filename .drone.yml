@@ -13,7 +13,7 @@ include_default_branch: &include_default_branch
 
 trigger:
   branch:
-    <<: *include_default_and_feature_branches
+    <<: *include_default_branch
 
 github_app_token_step: &github_app_token_step
   pull: if-not-exists
@@ -44,7 +44,6 @@ github_app_token_secrets_hof: &github_app_token_secrets_hof
     from_secret: HOF_GH_APP_PK
   GITHUB_APP_INSTALLATION_ID:
     from_secret: HOF_GH_APP_INSTALL_ID
-
 
 steps:
   - name: generate_github_app_token_for_clone
@@ -126,11 +125,11 @@ steps:
       ALLOW_CVE_LIST_FILE: hof-services-config/infrastructure/trivy/.trivyignore.yaml
     volumes:
       - name: dockersock
-        path: /var/run 
+        path: /var/run
     when:
       branch:
         <<: *include_default_branch
-      event: [ push, pull_request, tag ]
+      event: [push, pull_request, tag]
     depends_on:
       - build_image
 
