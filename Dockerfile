@@ -1,6 +1,6 @@
 FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
-RUN apk add --no-cache bash redis=8.12.2 && \
+RUN apk add --no-cache bash redis=8.8.1-r0 && \
     mkdir -p /var/lib/redis /var/run/redis && \
     chown -R 994:994 /var/lib/redis /var/run/redis
 
