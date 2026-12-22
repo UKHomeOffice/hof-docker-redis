@@ -54,7 +54,7 @@ steps:
       OUTPUT_TOKEN_FILE: /root/.dockersock/github_app_token_for_clone.txt
     when:
       branch:
-        <<: *include_default_and_feature_branches
+        <<: *include_default_branch
       event: [push, pull_request, tag]
 
   - name: clone_repos
@@ -68,7 +68,7 @@ steps:
       CLONE_TOKEN_FILE: /root/.dockersock/github_app_token_for_clone.txt
     when:
       branch:
-        <<: *include_default_and_feature_branches
+        <<: *include_default_branch
       event: [push, pull_request, tag]
     depends_on:
       - generate_github_app_token_for_clone
@@ -93,8 +93,7 @@ steps:
         path: /var/run
     when:
       branch:
-        include:
-          - master
+        <<: *include_default_branch
       event: [push, pull_request, tag]
 
   - name: build_image
@@ -108,8 +107,7 @@ steps:
         path: /var/run
     when:
       branch:
-        include:
-          - master
+        <<: *include_default_branch
       event: [push, pull_request, tag]
 
   # Trivy Security Scannner for scanning nodejs packages in Yarn
@@ -131,8 +129,7 @@ steps:
         path: /var/run 
     when:
       branch:
-        include:
-          - master
+        <<: *include_default_branch
       event: [ push, pull_request, tag ]
     depends_on:
       - build_image
@@ -149,8 +146,7 @@ steps:
       - docker push $${IMAGE_URL}/$${IMAGE_REPO}:$${DRONE_COMMIT_SHA}
     when:
       branch:
-        include:
-          - master
+        <<: *include_default_branch
       event: [push, pull_request]
     depends_on:
       - scan_final_image
@@ -169,8 +165,7 @@ steps:
       - docker push $${IMAGE_URL}/$${IMAGE_REPO}:$${DRONE_TAG}
     when:
       branch:
-        include:
-          - master
+        <<: *include_default_branch
       event: [tag]
     depends_on:
       - scan_final_image
